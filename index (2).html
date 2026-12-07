@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LUSTRE — Detailing Atelier Concept</title>
+<meta name="description" content="Concept reconstruction of a scroll-led 3D automotive detailing site. Not the official brand site.">
+<style>
+:root{--bg:#0a1626;--hz:#20405f;--ink:#f4ecdc;--mut:#a9b7c6;--acc:#7fd6e8;--panel:rgba(10,22,38,.72);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Helvetica Neue",Arial,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:.98;margin:0;text-transform:uppercase}
+h2{font-size:clamp(2.2rem,5vw,4.2rem)}h3{font-size:1.3rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+.lab{font:600 .68rem/1 ui-monospace,Menlo,monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin:0 0 14px;display:block}
+#scene{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse 90% 55% at 50% 38%,var(--hz),var(--bg) 70%),var(--bg)}
+#word{position:fixed;z-index:1;left:0;right:0;top:20vh;text-align:center;font-weight:900;font-size:clamp(5rem,26vw,27rem);letter-spacing:-.05em;line-height:.8;color:rgba(244,236,220,.1);pointer-events:none;user-select:none;transition:opacity .4s}
+#cv{position:fixed;inset:0;z-index:2;pointer-events:none}
+#cv canvas{width:100%;height:100%;display:block}
+#fb{position:fixed;z-index:2;left:50%;top:48%;width:min(80vw,640px);transform:translate(-50%,-50%);display:none;pointer-events:none}
+.nofx #fb{display:block}.nofx #cv{display:none}
+header{position:fixed;z-index:20;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:26px;background:rgba(10,22,38,.7);backdrop-filter:blur(14px);border:1px solid rgba(244,236,220,.16);border-radius:99px;padding:8px 10px 8px 22px;width:min(94vw,760px)}
+.logo{font-weight:900;letter-spacing:.18em;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:22px;align-items:center}nav a{text-decoration:none;font-size:.85rem;color:var(--mut)}nav a:hover{color:var(--ink)}
+.btn{display:inline-block;border:0;border-radius:99px;padding:11px 22px;background:var(--ink);color:#0a1626;text-decoration:none;font:700 .82rem inherit;font-family:inherit;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid rgba(244,236,220,.4)}
+.burger{display:none;background:none;border:0;color:var(--ink);font-size:1.4rem;cursor:pointer}
+#bar{position:fixed;z-index:30;top:0;left:0;height:3px;width:0;background:var(--acc)}
+main{position:relative;z-index:5}
+section{min-height:210vh;padding:120px 5vw 60px;display:flex;align-items:center}
+section.hero{align-items:flex-end;min-height:170vh;padding-bottom:12vh}
+.txt{max-width:380px;position:sticky;top:26vh;align-self:flex-start}
+.r{justify-content:flex-end}
+.txt p{color:var(--mut);margin:14px 0}
+.txt ul{padding:0;margin:14px 0 0;list-style:none;display:grid;gap:6px;font-size:.9rem}
+.txt li::before{content:"—";color:var(--acc);margin-right:8px}
+.hero .txt{max-width:460px}.hero h1{font-size:clamp(1.6rem,3vw,2.4rem)}
+.sw{display:flex;gap:12px;margin:18px 0 8px;flex-wrap:wrap}
+.sw button{width:44px;height:44px;border-radius:50%;border:2px solid rgba(244,236,220,.3);cursor:pointer;padding:0}
+.sw button[aria-checked=true]{outline:3px solid var(--ink);outline-offset:3px}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;width:100%}
+section.pack{flex-direction:column;align-items:stretch;justify-content:center;min-height:140vh}
+.card{background:var(--panel);backdrop-filter:blur(14px);border:1px solid rgba(244,236,220,.14);border-radius:24px;padding:26px;display:grid;gap:10px;align-content:start}
+.card ul{margin:0;padding:0;list-style:none;display:grid;gap:5px;color:var(--mut);font-size:.88rem}
+.card .pr{font-weight:800;font-size:1.2rem}
+section.appt{min-height:130vh;flex-direction:column;align-items:stretch;justify-content:center;gap:34px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;counter-reset:s}
+.steps li{list-style:none;background:var(--panel);border-radius:20px;padding:20px;border:1px solid rgba(244,236,220,.14)}
+.steps li::before{counter-increment:s;content:"0" counter(s);font:600 .7rem ui-monospace,monospace;color:var(--acc);display:block;margin-bottom:8px}
+.steps{padding:0;margin:0}
+form{background:var(--panel);backdrop-filter:blur(14px);border-radius:24px;padding:28px;display:grid;gap:14px;grid-template-columns:1fr 1fr;border:1px solid rgba(244,236,220,.14)}
+form label{display:grid;gap:5px;font-size:.78rem;color:var(--mut)}
+form .w{grid-column:1/-1}
+input,select,textarea{font:inherit;padding:12px 14px;border-radius:12px;border:1px solid rgba(244,236,220,.25);background:#0c1c30;color:var(--ink)}
+#fm{margin:0;grid-column:1/-1;min-height:1.4em}
+footer{position:relative;z-index:5;background:#050c16;padding:50px 5vw 36px}
+footer .big{font-weight:900;font-size:clamp(3rem,16vw,13rem);letter-spacing:-.04em;line-height:.85;color:rgba(244,236,220,.12);margin:0 0 20px}
+footer .cols{display:flex;gap:30px;flex-wrap:wrap;justify-content:space-between}
+footer a{text-decoration:none;color:var(--mut);margin-right:18px}
+small{display:block;color:var(--mut);margin-top:22px;opacity:.8}
+.rev{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}.rev.in{opacity:1;transform:none}
+@media (max-width:760px){
+ header{gap:10px;padding-left:16px}.burger{display:block}
+ nav{position:absolute;top:58px;left:0;right:0;flex-direction:column;align-items:flex-start;background:rgba(10,22,38,.96);border-radius:20px;padding:18px 22px;display:none}
+ nav.open{display:flex}header .btn{padding:9px 14px}
+ section{align-items:flex-end;padding-bottom:10vh}.r{justify-content:flex-start}.txt{top:auto;bottom:6vh;align-self:flex-end}
+ .txt{background:var(--panel);backdrop-filter:blur(10px);border-radius:20px;padding:20px;max-width:100%}
+ form{grid-template-columns:1fr}
+ #word{top:16vh}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rev{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<div id="bar" aria-hidden="true"></div>
+<div id="scene" aria-hidden="true"></div>
+<div id="word" aria-hidden="true"></div>
+<div id="cv" aria-hidden="true" data-asset="lustre-car.glb"></div>
+<svg id="fb" viewBox="0 0 400 160" aria-hidden="true" data-asset="car-fallback.webp"><ellipse cx="200" cy="140" rx="170" ry="9" fill="#000" opacity=".5"/><path d="M20 112 Q22 92 70 86 L150 80 L178 56 L200 80 L300 84 Q372 90 380 112 L376 124 L24 124Z" fill="var(--car,#c1121f)"/><circle cx="96" cy="124" r="22" fill="#05080c"/><circle cx="312" cy="124" r="22" fill="#05080c"/></svg>
+
+<header>
+ <a class="logo" href="#top" id="brand"></a>
+ <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button>
+ <nav id="nav" aria-label="Primary"></nav>
+ <a class="btn" id="hcta" href="#appointment"></a>
+</header>
+
+<main id="top"></main>
+<footer>
+ <p class="big" id="fbig" aria-hidden="true"></p>
+ <div class="cols"><div id="flinks"></div><div id="fnote"></div></div>
+ <small id="flegal"></small>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ===== CENTRAL EDITABLE CONFIG =====
+ NOTE: the reference page could not be fetched, so service wording, packages and prices are
+ clearly-marked PLACEHOLDERS. Replace them with verified content. No contact details are included. */
+const CONFIG={
+ brand:"LUSTRE", tagline:"Detailing Atelier Concept",
+ theme:{bg:"#0a1626",horizon:"#20405f",ink:"#f4ecdc",accent:"#7fd6e8"},   /* midnight blue (reference: charcoal) */
+ car:{default:"red"},
+ nav:[["Services","#correction"],["Colour","#colour"],["Pricing","#packages"]],
+ cta:"Book inspection",
+ hero:{label:"Detailing atelier · concept",title:"Every surface, restored to light.",sub:"A scroll-led look at paint correction, ceramic coating, protection film and colour change.",cta:"Book an inspection",cta2:"See the work"},
+ services:[
+  {id:"correction",side:"l",label:"01 — Paint correction",title:"Paint correction",body:"Machine polishing removes swirls and light defects so the paint reflects cleanly again.",pts:["Inspection under studio light","Multi-stage polish","Gloss check before hand-over"]},
+  {id:"coating",side:"r",label:"02 — Ceramic coating",title:"Ceramic coating",body:"A hard protective layer that adds depth, slickness and easier washing.",pts:["Surface preparation","Coating application","Cure and final inspection"]},
+  {id:"film",side:"l",label:"03 — Protection film",title:"Protection film",body:"Clear film applied to high-impact panels to guard against chips and scuffs.",pts:["Panel selection","Precision fitting","Edge finishing"]}
+ ],
+ colour:{id:"colour",side:"r",label:"04 — Colour change",title:"Colour change",body:"Choose a finish and watch the car change. Swatches below are placeholder options.",
+  swatches:[["red","Rage red","#b3101f"],["white","Glacier white","#e9e6df"],["green","Deep forest","#1d4a35"],["silver","Steel silver","#9ea6ad"],["black","Midnight black","#0d0f12"]]},
+ packages:{id:"packages",label:"05 — Service packages",title:"Packages",note:"Placeholder tiers — confirm names, inclusions and prices.",
+  items:[{name:"Essential",price:"Quote on inspection",pts:["Wash and decontamination","Single-stage polish"]},{name:"Signature",price:"Quote on inspection",pts:["Multi-stage correction","Ceramic coating"]},{name:"Concours",price:"Quote on inspection",pts:["Full correction","Ceramic coating","Protection film on key panels"]}]},
+ appointment:{id:"appointment",label:"06 — Appointment",title:"Book an inspection",steps:[["Inspection","We assess the paint and agree a plan."],["Treatment","Work is carried out in the studio."],["Hand-over","Final check and care guidance."]],
+  services:["Paint correction","Ceramic coating","Protection film","Colour change","Not sure yet"],
+  submit:"Request inspection",ok:"Thank you — this is a demo form and nothing has been sent yet.",err:"Please complete name, a valid email and a service."},
+ footer:{links:[["Services","#correction"],["Colour","#colour"],["Pricing","#packages"],["Appointment","#appointment"]],note:"Detailing Atelier Concept",legal:"© 2026 LUSTRE concept. Reference reconstruction with replaceable branding — not the official brand site. Car is a procedural SUV model inspired by the Mahindra Scorpio N shape (no logos or badges); replace with lustre-car.glb."}
+};
+
+const $=(s,r=document)=>r.querySelector(s),C=CONFIG;
+const T=C.theme,root=document.documentElement.style;
+root.setProperty("--bg",T.bg);root.setProperty("--hz",T.horizon);root.setProperty("--ink",T.ink);root.setProperty("--acc",T.accent);
+$("#brand").textContent=C.brand;$("#word").textContent=C.brand;$("#fbig").textContent=C.brand;
+$("#nav").innerHTML=C.nav.map(n=>`<a href="${n[1]}">${n[0]}</a>`).join("");$("#hcta").textContent=C.cta;
+const H=C.hero;
+const svc=s=>`<section id="${s.id}" data-k class="${s.side=="r"?"r":""}" aria-labelledby="h-${s.id}"><div class="txt rev"><span class="lab">${s.label}</span><h2 id="h-${s.id}">${s.title}</h2><p>${s.body}</p>${s.pts?`<ul>${s.pts.map(p=>`<li>${p}</li>`).join("")}</ul>`:""}${s.extra||""}</div></section>`;
+const col=C.colour;
+col.extra=`<div class="sw" role="radiogroup" aria-label="Car colour">${col.swatches.map((s,i)=>`<button type="button" role="radio" aria-checked="${s[0]==C.car.default}" aria-label="${s[1]}" data-c="${s[0]}" data-h="${s[2]}" tabindex="${s[0]==C.car.default?0:-1}" style="background:${s[2]}"></button>`).join("")}</div><span class="lab" id="cn" aria-live="polite" style="margin-top:10px"></span>`;
+const P=C.packages,A=C.appointment;
+$("#top").innerHTML=`
+<section class="hero" data-k aria-labelledby="h-hero"><div class="txt rev"><span class="lab">${H.label}</span><h1 id="h-hero">${H.title}</h1><p>${H.sub}</p><a class="btn" href="#appointment">${H.cta}</a> <a class="btn alt" href="#correction">${H.cta2}</a></div></section>
+${C.services.map(svc).join("")}${svc(col)}
+<section id="${P.id}" data-k class="pack" aria-labelledby="h-pk"><span class="lab">${P.label}</span><h2 id="h-pk" style="margin-bottom:8px">${P.title}</h2><p style="color:var(--mut);margin:0 0 22px">${P.note}</p><div class="pk">${P.items.map(i=>`<article class="card rev"><h3>${i.name}</h3><span class="pr">${i.price}</span><ul>${i.pts.map(p=>`<li>${p}</li>`).join("")}</ul></article>`).join("")}</div></section>
+<section id="${A.id}" data-k class="appt" aria-labelledby="h-ap"><div><span class="lab">${A.label}</span><h2 id="h-ap">${A.title}</h2></div><ol class="steps">${A.steps.map(s=>`<li><h3>${s[0]}</h3><p style="color:var(--mut);margin:6px 0 0">${s[1]}</p></li>`).join("")}</ol>
+<form id="form" novalidate><label>Name<input name="n" autocomplete="name" required></label><label>Email<input name="e" type="email" autocomplete="email" required></label><label>Vehicle<input name="v" autocomplete="off"></label><label>Service<select name="s" required><option value="">Select…</option>${A.services.map(s=>`<option>${s}</option>`).join("")}</select></label><label class="w">Notes<textarea name="m" rows="3"></textarea></label><button class="btn" type="submit">${A.submit}</button><p id="fm" role="status"></p></form></section>`;
+$("#flinks").innerHTML=C.footer.links.map(l=>`<a href="${l[1]}">${l[0]}</a>`).join("");$("#fnote").textContent=C.footer.note;$("#flegal").textContent=C.footer.legal;
+$("#form").onsubmit=e=>{e.preventDefault();const f=e.target,m=$("#fm");
+ if(!f.n.value||!/\S+@\S+\.\S+/.test(f.e.value)||!f.s.value){m.textContent=A.err;m.style.color="#ffb4a8";return}
+ m.style.color="var(--acc)";m.textContent=A.ok;f.reset()};
+const burger=$(".burger"),nav=$("#nav");
+burger.onclick=()=>{const o=nav.classList.toggle("open");burger.setAttribute("aria-expanded",o)};
+nav.onclick=e=>{if(e.target.tagName=="A"){nav.classList.remove("open");burger.setAttribute("aria-expanded","false")}};
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.15});
+document.querySelectorAll(".rev").forEach(el=>io.observe(el));
+
+/* ===== colour selection (radiogroup with arrow keys) ===== */
+let carHex="#b3101f";
+const sws=[...document.querySelectorAll(".sw button")];
+function pick(b){sws.forEach(x=>{x.setAttribute("aria-checked",x===b);x.tabIndex=x===b?0:-1});carHex=b.dataset.h;
+ $("#cn").textContent="Selected: "+b.getAttribute("aria-label");document.documentElement.style.setProperty("--car",carHex);b.focus()}
+sws.forEach((b,i)=>{b.onclick=()=>pick(b);b.onkeydown=e=>{const d=e.key=="ArrowRight"||e.key=="ArrowDown"?1:e.key=="ArrowLeft"||e.key=="ArrowUp"?-1:0;if(d){e.preventDefault();pick(sws[(i+d+sws.length)%sws.length])}}});
+$("#cn").textContent="Selected: "+sws.find(b=>b.dataset.c==C.car.default).getAttribute("aria-label");
+carHex=sws.find(b=>b.dataset.c==C.car.default).dataset.h;
+
+/* ===== 3D ===== */
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function gl(){try{const c=document.createElement("canvas");return !!(window.WebGLRenderingContext&&(c.getContext("webgl")||c.getContext("experimental-webgl")))}catch(e){return false}}
+let R,S,cam,car,bodyMat,vis=true,led,specks;
+if(!window.THREE||!gl()){document.body.classList.add("nofx")}
+else{
+ R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,1.75));$("#cv").appendChild(R.domElement);
+ S=new THREE.Scene();cam=new THREE.PerspectiveCamera(30,1,.1,80);
+ /* studio-led-environment stand-in: hexagonal LED panels */
+ const c=document.createElement("canvas");c.width=1024;c.height=512;const g=c.getContext("2d");
+ const gr=g.createLinearGradient(0,0,0,512);gr.addColorStop(0,"#27486b");gr.addColorStop(.5,"#0e2036");gr.addColorStop(1,"#02060c");g.fillStyle=gr;g.fillRect(0,0,1024,512);
+ const hex=(x,y,r)=>{g.beginPath();for(let i=0;i<6;i++){const a=i*Math.PI/3;g.lineTo(x+r*Math.cos(a),y+r*Math.sin(a))}g.closePath();g.fill()};
+ g.fillStyle="#e8f6ff";for(let r=0;r<4;r++)for(let k=0;k<14;k++){hex(60+k*70+(r%2)*35,80+r*58,24)}
+ g.fillStyle="#fff";g.fillRect(380,200,260,24);g.fillRect(100,300,120,14);
+ const env=new THREE.CanvasTexture(c);env.mapping=THREE.EquirectangularReflectionMapping;S.environment=env;
+ /* body: Scorpio N-style tall boxy SUV side profile (front = +x), extruded across width */
+ const sh=new THREE.Shape();sh.moveTo(-2.3,.55);sh.lineTo(-2.3,1.3);sh.lineTo(-2.22,1.75);sh.quadraticCurveTo(-2.15,1.84,-1.95,1.84);sh.lineTo(.2,1.84);sh.lineTo(1.0,1.18);sh.lineTo(2.1,1.12);sh.quadraticCurveTo(2.3,1.1,2.3,.9);sh.lineTo(2.3,.55);sh.lineTo(-2.3,.55);
+ const geo=new THREE.ExtrudeGeometry(sh,{depth:1.5,bevelEnabled:true,bevelThickness:.18,bevelSize:.08,bevelSegments:8,curveSegments:16});geo.translate(0,0,-.75);
+ bodyMat=new THREE.MeshPhysicalMaterial({color:carHex,metalness:.55,roughness:.2,clearcoat:1,clearcoatRoughness:.04,envMapIntensity:1.5});
+ car=new THREE.Group();car.add(new THREE.Mesh(geo,bodyMat));
+ const dark=new THREE.MeshStandardMaterial({color:0x05080c,roughness:.65,metalness:.2}),rim=new THREE.MeshStandardMaterial({color:0xcfd6dc,metalness:1,roughness:.2}),chrome=new THREE.MeshStandardMaterial({color:0xe4e9ee,metalness:1,roughness:.12,envMapIntensity:1.6}),glass=new THREE.MeshPhysicalMaterial({color:0x0b1520,metalness:.4,roughness:.03,side:THREE.DoubleSide}),drl=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xcfeeff,emissiveIntensity:2.4}),tl=new THREE.MeshStandardMaterial({color:0xff2a2a,emissive:0xff1010,emissiveIntensity:1.6});
+ const M=(g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);car.add(o);return o},B=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
+ M(B(3.5,.34,1.74),dark,0,.38,0);
+ [[1.38,1],[1.38,-1],[-1.38,1],[-1.38,-1]].forEach(w=>{const x=w[0],z=w[1];
+  M(new THREE.CylinderGeometry(.42,.42,.28,40),dark,x,.42,z*.84).rotation.x=Math.PI/2;
+  M(new THREE.TorusGeometry(.52,.07,12,40),dark,x,.42,z*.945);
+  M(new THREE.CylinderGeometry(.3,.3,.04,32),rim,x,.42,z*.975).rotation.x=Math.PI/2;
+  for(let i=0;i<5;i++){const g=new THREE.Group();g.position.set(x,.42,z*.995);g.rotation.z=i*Math.PI*2/5;const sp=new THREE.Mesh(B(.28,.06,.02),dark);sp.position.x=.15;g.add(sp);car.add(g)}
+  M(new THREE.CylinderGeometry(.07,.07,.05,16),dark,x,.42,z*1.0).rotation.x=Math.PI/2});
+ const win=pts=>{const s=new THREE.Shape(pts.map(q=>new THREE.Vector2(q[0],q[1])));[1,-1].forEach(z=>{const m=new THREE.Mesh(new THREE.ShapeGeometry(s),glass);m.position.z=z*.945;car.add(m)})};
+ win([[.78,1.23],[.28,1.74],[-.38,1.74],[-.38,1.23]]);win([[-.48,1.23],[-.48,1.74],[-1.35,1.74],[-1.42,1.23]]);win([[-1.52,1.23],[-1.46,1.72],[-2.0,1.74],[-2.1,1.5],[-2.1,1.23]]);
+ M(B(.03,1.04,1.5),glass,.62,1.53,0).rotation.z=.88;M(B(.03,.5,1.45),glass,-2.42,1.5,0).rotation.z=.08;
+ M(B(1.0,.06,.7),bodyMat,1.55,1.18,0);                                  /* hood bulge */
+ M(B(.06,.4,.95),dark,2.4,.9,0);for(let i=0;i<6;i++)M(B(.04,.3,.03),chrome,2.44,.9,-.38+i*.152);   /* upright slatted grille */
+ [-1,1].forEach(s=>{M(B(.08,.2,.4),dark,2.38,1.02,s*.68);M(B(.05,.035,.4),drl,2.43,1.11,s*.68);M(B(.05,.2,.035),drl,2.43,1.02,s*.5);M(new THREE.CylinderGeometry(.06,.06,.05,16),drl,2.4,.66,s*.72).rotation.z=Math.PI/2;
+  M(B(.2,.04,.04),chrome,-.55,1.86,s*.7);M(B(.1,.08,.14),dark,.78,1.2,s*1.03);M(B(.06,.5,.14),tl,-2.42,1.25,s*.8)});
+ M(B(.12,.14,1.3),chrome,2.37,.5,0);M(B(.1,.2,1.7),dark,2.36,.66,0);M(B(.12,.16,1.3),chrome,-2.37,.55,0);M(B(.1,.25,1.7),dark,-2.35,.7,0);
+ M(B(2.3,.04,.04),chrome,-.9,1.9,.7);M(B(2.3,.04,.04),chrome,-.9,1.9,-.7);M(B(.22,.07,1.3),dark,-2.3,1.9,0);   /* roof rails + spoiler */
+ car.position.y=0;S.add(car);
+ /* floor + faked reflection */
+ const refl=car.clone();refl.scale.y=-1;S.add(refl);
+ const fl=new THREE.Mesh(new THREE.CircleGeometry(14,64),new THREE.MeshBasicMaterial({color:0x040a12,transparent:true,opacity:.78}));fl.rotation.x=-Math.PI/2;fl.position.y=.002;S.add(fl);
+ /* atmospheric specks */
+ const N=260,pa=new Float32Array(N*3);for(let i=0;i<N*3;i+=3){pa[i]=(Math.random()-.5)*16;pa[i+1]=Math.random()*5;pa[i+2]=(Math.random()-.5)*16}
+ const pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.BufferAttribute(pa,3));specks=new THREE.Points(pg,new THREE.PointsMaterial({color:0xcfe9f5,size:.03,transparent:true,opacity:.5}));S.add(specks);
+ S.add(new THREE.AmbientLight(0x9fc4e6,.35));led=new THREE.DirectionalLight(0xdff4ff,1.4);S.add(led);
+ const rs=()=>{R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};rs();addEventListener("resize",rs);
+ new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(document.body);
+ document.addEventListener("visibilitychange",()=>vis=!document.hidden);
+}
+
+/* ===== camera & material keyframes per section (hero, correction, coating, film, colour, packages, appointment) ===== */
+const KF=[
+ {p:[4.6,1.0,5.0],l:[0,.85,0],rough:.2,cc:1},      /* hero low 3/4 */
+ {p:[.2,.95,7.2],l:[0,.85,0],rough:.5,cc:.35},      /* correction: side profile, dull -> gloss */
+ {p:[5.4,.8,-3.8],l:[0,.8,0],rough:.12,cc:1},       /* coating */
+ {p:[-5.2,1.5,4.2],l:[0,.8,0],rough:.34,cc:.7},     /* film: rear 3/4, satin */
+ {p:[7.2,.95,.2],l:[0,.85,0],rough:.18,cc:1},       /* colour: frontal */
+ {p:[3.8,2.6,6.4],l:[0,.8,0],rough:.18,cc:1},       /* packages */
+ {p:[-3.2,1.7,6.0],l:[0,.8,0],rough:.18,cc:1}       /* appointment */
+];
+const secs=[...document.querySelectorAll("[data-k]")];
+const ss=t=>t*t*(3-2*t);let smooth=0,t0=performance.now(),cc=new Float32Array(3);
+const cp=[0,0,0],cl=[0,0,0];
+function frame(now){
+ requestAnimationFrame(frame);
+ const vh=innerHeight,max=document.documentElement.scrollHeight-vh;
+ $("#bar").style.width=(max>0?scrollY/max*100:0)+"%";
+ $("#word").style.opacity=Math.max(0,1-scrollY/(vh*.9));
+ if(!R||!vis)return;
+ /* progress through sections, deterministic from scrollY */
+ const y=scrollY+vh*.5,tops=secs.map(s=>s.offsetTop);let i=0;while(i<tops.length-1&&y>tops[i+1])i++;
+ const a=tops[i],b=tops[i+1]??a+vh,t=ss(Math.min(1,Math.max(0,(y-a)/(b-a)))),k0=KF[Math.min(i,6)],k1=KF[Math.min(i+1,6)],narrow=innerWidth<760,z=narrow?1.75:1.25;
+ const L=(x,y2)=>x+(y2-x)*t;
+ for(let n=0;n<3;n++){cp[n]=L(k0.p[n],k1.p[n])*z;cl[n]=L(k0.l[n],k1.l[n])}
+ cam.position.set(cp[0],cp[1]+(narrow?.4:0),cp[2]);cam.lookAt(narrow?cl[0]:cl[0],cl[1]+(narrow?-.5:0),cl[2]);
+ bodyMat.roughness=L(k0.rough,k1.rough);bodyMat.clearcoat=L(k0.cc,k1.cc);
+ bodyMat.color.lerp(new THREE.Color(carHex),reduce?1:.08);
+ const T2=(now-t0)/1000;
+ led.position.set(-6+scrollY/Math.max(1,max)*12,5,4);          /* sweeping light */
+ specks.rotation.y=reduce?0:T2*.02;
+ R.render(S,cam);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
